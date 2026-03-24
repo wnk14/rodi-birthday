@@ -1,48 +1,48 @@
 body {
     margin: 0;
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
     background-image: url("heart-bg.jpg");
     font-family: "Pixelify Sans", sans-serif;
+    overflow-y: auto;
 }
 
 /* Envelope Screen */
 #envelope-container {
     text-align: center;
-    cursor:pointer;
+    cursor: pointer;
 }
 
 @keyframes pulse {
-    0% {
-        transform:scale(1);
-    }
-    50% {
-        transform: scale(1.1);
-    }
-    100% {
-        transform: scale(1);
-    }
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
 }
 
-#envelope{
+#envelope {
     width: 200px;
     animation: pulse 1.5s infinite;
     cursor: pointer;
 }
 
-#letter-container{
+/* FIXED HERE 👇 */
+#letter-container {
     display: none;
-    position:fixed;
-    inset: 0;
+    width: 100%;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
+    padding: 20px 0;
 }
 
-.letter-window{
+/* FIXED HERE 👇 */
+.letter-window {
     width: 90vw;
     max-width: 800px;
+    max-height: 90vh;
+    overflow-y: auto;
+
     aspect-ratio: 3/2;
     padding: 20px 20px 0 20px;
     display: flex;
@@ -50,10 +50,12 @@ body {
     justify-content: center;
     align-items: center;
     text-align: center;
+
     background-image: url("window.png");
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
+
     border-radius: 12px;
     gap: 1px;
     padding-top: 180px;
@@ -70,7 +72,7 @@ body {
 
 h1 {
     font-size: 30px;
-    margin:0;
+    margin: 0;
 }
 
 p {
@@ -78,7 +80,6 @@ p {
 }
 
 /* Cat */
-
 .cat {
     width: 250px;
     margin: 10px 0;
@@ -97,8 +98,8 @@ p {
     position: relative;
 }
 
-.no-wrapper{
-    position:relative;
+.no-wrapper {
+    position: relative;
 }
 
 .btn {
@@ -109,9 +110,9 @@ p {
 
 .yes-btn,
 .no-btn {
-width: 120px;
-height: auto;
-display: inline-block;
+    width: 120px;
+    height: auto;
+    display: inline-block;
 }
 
 .yes-btn {
@@ -128,7 +129,7 @@ display: inline-block;
     cursor: default;
 }
 
-.final-text{
+.final-text {
     font-size: 22px;
     line-height: 1.4;
     text-align: center;
